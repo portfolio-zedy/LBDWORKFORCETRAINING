@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Access | Living By Design Nation</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0B1221">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+  <div class="auth2" id="auth-container">
+    <div class="land-glow" aria-hidden="true"></div>
+
+    <header class="auth2-top">
+      <a class="lockup" href="index.html" aria-label="Living By Design Nation home">
+        <img src="bck.png" alt="">
+        <span>
+          <span class="lockup-name">Living By Design Nation</span>
+          <span class="lockup-sub">Community Portal</span>
+        </span>
+      </a>
+      <a class="top-link" href="index.html" aria-label="Back to home">← Home</a>
+    </header>
+
+    <main class="auth2-main">
+      <div class="auth2-card">
+
+        <!-- Sign In / Sign Up tabs -->
+        <div class="auth2-tabs" id="authTabs" role="tablist" aria-label="Portal access">
+          <button type="button" class="auth2-tab active" id="tab-login"  role="tab" aria-selected="true"  onclick="toggleAuthView('login')">Sign In</button>
+          <button type="button" class="auth2-tab"        id="tab-signup" role="tab" aria-selected="false" onclick="toggleAuthView('signup')">Sign Up</button>
+        </div>
+
+        <!-- ══ VIEW: SIGN IN ══ -->
+        <div id="login-view" class="auth2-pane">
+          <div class="auth2-head">
+            <div>
+              <h1 class="auth2-title">Welcome back</h1>
+              <p class="auth2-sub">Sign in with your email address or username to reach your dashboard.</p>
+            </div>
+          </div>
+
+          <div id="loginError" class="auth-alert" role="alert"></div>
+
+          <div class="login-toggle-group">
+            <button type="button" class="login-toggle-btn active" id="btn-mode-email"    onclick="setLoginMode('email')">Use Email</button>
+            <button type="button" class="login-toggle-btn"        id="btn-mode-username" onclick="setLoginMode('username')">Use Username</button>
+          </div>
+
+          <div class="field" id="field-login-email">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="your@email.com" autocomplete="email" inputmode="email">
+          </div>
+
+          <div class="field" id="field-login-username" style="display:none;">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="your.username" autocomplete="username" autocapitalize="none" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+          </div>
+
+          <button type="button" class="btn-action btn-primary auth2-btn" id="loginBtn" onclick="doLogin()"><span>Sign In</span></button>
+
+          <p class="auth2-foot">
+            <button type="button" class="auth2-link auth2-link--steel" onclick="toggleAuthView('forgot')">Forgot password?</button><br>
+            New to the center? <button type="button" class="auth2-link" onclick="toggleAuthView('signup')">Join as a learner</button>
+          </p>
+        </div>
+
+        <!-- ══ VIEW: FORGOT PASSWORD ══ -->
+        <div id="forgot-view" class="auth2-pane" style="display:none;">
+          <div class="auth2-head">
+            <div>
+              <h2 class="auth2-title">Reset password</h2>
+              <p class="auth2-sub">We'll email a 6-digit code to the address on your account. It expires in 15 minutes.</p>
+            </div>
+          </div>
+
+          <div id="fp-msg" class="auth-alert" role="status"></div>
+
+          <div class="field">
+            <label for="fp-identifier">Email or Username</label>
+            <input type="text" id="fp-identifier" placeholder="you@example.com or your.username" autocomplete="username" autocapitalize="none" spellcheck="false">
+          </div>
+
+          <button type="button" class="btn-action btn-primary auth2-btn" id="fp-btn-request" onclick="doForgotRequest()"><span>Email me a reset code</span></button>
+
+          <div id="fp-step2" style="display:none;">
+            <div class="field">
+              <label for="fp-code">6-digit Code</label>
+              <input type="text" id="fp-code" placeholder="e.g. 482913" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+            </div>
+            <div class="field">
+              <label for="fp-new">New Password</label>
+              <input type="password" id="fp-new" placeholder="Choose a new password" autocomplete="new-password">
+              <div class="pw-rules" data-for="fp-new"></div>
+            </div>
+            <button type="button" class="btn-action btn-primary auth2-btn" id="fp-btn-reset" onclick="doForgotReset()"><span>Set New Password</span></button>
+          </div>
+
+          <p class="auth2-foot">
+            No email on your account? Ask your admin to set a new password for you from Manage Members.<br>
+            <button type="button" class="auth2-link" onclick="toggleAuthView('login')">← Back to sign in</button>
+          </p>
+        </div>
+
+        <!-- ══ VIEW: LEARNER SIGN UP (2 steps) ══ -->
+        <div id="signup-view" class="auth2-pane" style="display:none;">
+          <div class="auth2-head">
+            <div>
+              <h2 class="auth2-title">Join the Nation</h2>
+              <p class="auth2-sub">Create your account to begin your training. We'll email your login details to you.</p>
+            </div>
+            <span class="role-pill">Learner Account</span>
+          </div>
+
+          <div class="steps" aria-hidden="true">
+            <span class="step-dot active" id="su-dot-1">1</span>
+            <span class="step-bar"><i id="su-bar"></i></span>
+            <span class="step-dot" id="su-dot-2">2</span>
+          </div>
+          <div class="step-label" id="su-step-label">Step 1 of 2 · Your details</div>
+
+          <div id="signupError" class="auth-alert" role="alert"></div>
+
+          <!-- step 1 -->
+          <div id="su-step-1">
+            <div class="field-row">
+              <div class="field">
+                <label for="reg-fname">First Name</label>
+                <input type="text" id="reg-fname" placeholder="John" autocomplete="given-name">
+              </div>
+              <div class="field">
+                <label for="reg-lname">Last Name</label>
+                <input type="text" id="reg-lname" placeholder="Doe" autocomplete="family-name">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="reg-email">Email Address</label>
+              <input type="email" id="reg-email" placeholder="john@example.com" autocomplete="email" inputmode="email">
+            </div>
+
+            <div class="field">
+              <label for="reg-username">Username (for logging in)</label>
+              <input type="text" id="reg-username" placeholder="john.doe" autocomplete="username" autocapitalize="none" spellcheck="false">
+            </div>
+
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" placeholder="Create a password" autocomplete="new-password">
+              <div class="pw-rules" data-for="reg-password"></div>
+            </div>
+
+            <button type="button" class="btn-action btn-primary auth2-btn" id="su-next" onclick="authNextStep()"><span>Continue →</span></button>
+          </div>
+
+          <!-- step 2 -->
+          <div id="su-step-2" hidden>
+            <div class="field">
+              <label for="reg-date">Date of Course Start</label>
+              <input type="date" id="reg-date" disabled style="opacity:.6;cursor:not-allowed;">
+              <p class="field-hint">Set automatically to today.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="reg-tribe">Tribe ID</label>
+                <input type="number" id="reg-tribe" placeholder="e.g. 101" inputmode="numeric" min="0">
+              </div>
+              <div class="field">
+                <label for="reg-hub">Hub ID</label>
+                <input type="number" id="reg-hub" placeholder="e.g. 5" inputmode="numeric" min="0">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="reg-colony">Colony</label>
+              <select id="reg-colony">
+                <option value="">Select your colony</option>
+                <option value="PARTNERSHIP">Partnership</option>
+                <option value="APPRENTICESHIP">Apprenticeship</option>
+                <option value="RELATIONSHIP">Relationship</option>
+                <option value="CITIZENSHIP">Citizenship</option>
+                <option value="ENTREPRENEURSHIP">Entrepreneurship</option>
+                <option value="LEADERSHIP">Leadership</option>
+                <option value="STEWARDSHIP">Stewardship</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="reg-phone">Phone Number (WhatsApp compulsory)</label>
+              <input type="tel" id="reg-phone" placeholder="e.g. +234 800 000 0000" autocomplete="tel" inputmode="tel">
+            </div>
+
+            <div class="auth2-btn-row">
+              <button type="button" class="btn-action btn-secondary auth2-btn auth2-btn--back" onclick="authPrevStep()">← Back</button>
+              <button type="button" class="btn-action btn-primary auth2-btn" id="signupBtn" onclick="doSignup()"><span>Create Account</span></button>
+            </div>
+          </div>
+
+          <p class="auth2-foot">
+            Already registered? <button type="button" class="auth2-link" onclick="toggleAuthView('login')">Return to sign in</button>
+          </p>
+
+          <div class="auth2-switch">
+            <p>Joining the faculty to instruct or moderate sessions?</p>
+            <button type="button" class="btn-action btn-secondary" onclick="toggleAuthView('facilitator-signup')">🎓 Apply as a Facilitator</button>
+          </div>
+        </div>
+
+        <!-- ══ VIEW: FACILITATOR REQUEST ══ -->
+        <div id="facilitator-signup-view" class="auth2-pane" style="display:none;">
+          <div class="auth2-head">
+            <div>
+              <h2 class="auth2-title">Facilitator Request</h2>
+              <p class="auth2-sub">Apply to become a facilitator. An administrator will review your request, and you can sign in once it's approved.</p>
+            </div>
+            <span class="role-pill role-pill--fac">Facilitator Account</span>
+          </div>
+
+          <div id="facSignupError" class="auth-alert" role="alert"></div>
+
+          <div class="field">
+            <label for="fac-name">Full Name</label>
+            <input type="text" id="fac-name" placeholder="Full Name" autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label for="fac-email">Email Address</label>
+            <input type="email" id="fac-email" placeholder="facilitator@example.com" autocomplete="email" inputmode="email">
+          </div>
+
+          <div class="field">
+            <label for="fac-username">Desired Username</label>
+            <input type="text" id="fac-username" placeholder="facilitator.name" autocomplete="username" autocapitalize="none" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <label for="fac-password">Password</label>
+            <input type="password" id="fac-password" placeholder="Create a password" autocomplete="new-password">
+            <div class="pw-rules" data-for="fac-password"></div>
+          </div>
+
+          <div class="field">
+            <label for="fac-date">Date of Creation</label>
+            <input type="date" id="fac-date" disabled style="opacity:.6;cursor:not-allowed;">
+          </div>
+
+          <button type="button" class="btn-action btn-secondary auth2-btn" id="facSignupBtn" onclick="doFacilitatorSignup()" style="border-color:var(--steel);"><span>Submit Request</span></button>
+
+          <p class="auth2-foot">
+            Already approved? <button type="button" class="auth2-link" onclick="toggleAuthView('login')">Sign in here</button><br>
+            <button type="button" class="auth2-link auth2-link--steel" onclick="toggleAuthView('signup')">← Back to learner registration</button>
+          </p>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="site-footer"><span class="dot">•</span>LIVING BY DESIGN NATION<span class="dot">•</span>WORKFORCE TRAINING CENTER<span class="dot">•</span><span id="footerYear"></span></footer>
+  </div>
+
+  <script src="main.js?v=8"></script>
+  <script>
+  /* ─────────────────────────────────────────────────────────────
+     Auth page enhancements. Everything here is layered ON TOP of
+     main.js (doLogin / doSignup / doFacilitatorSignup / toggleAuthView
+     are untouched) so the real login logic keeps working as before.
+     ───────────────────────────────────────────────────────────── */
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var state = { step: 1, view: 'login' };
+
+    /* ── 1. Tabs + view chrome (wraps main.js toggleAuthView) ── */
+    var origToggle = window.toggleAuthView;
+    window.toggleAuthView = function (view) {
+      origToggle(view);
+      state.view = view;
+      syncChrome(view);
+    };
+
+    function syncChrome(view) {
+      var inSignup = view === 'signup' || view === 'facilitator-signup';
+      var tabs = $('authTabs');
+      if (tabs) tabs.style.display = view === 'forgot' ? 'none' : '';
+      setTab('tab-login',  view === 'login');
+      setTab('tab-signup', inSignup);
+      try {
+        if (view === 'signup') history.replaceState(null, '', '#signup');
+        else if (view === 'facilitator-signup') history.replaceState(null, '', '#facilitator');
+      } catch (e) {}
+      // Move the cursor to the first field on desktop only (avoids popping the phone keyboard).
+      if (window.matchMedia && window.matchMedia('(pointer:fine)').matches) {
+        var pane = $(view + '-view');
+        var first = pane && pane.querySelector('input:not([disabled]):not([type=hidden]), select');
+        if (first && first.offsetParent !== null) setTimeout(function () { first.focus(); }, 30);
+      }
+    }
+    function setTab(id, on) {
+      var t = $(id); if (!t) return;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+
+    /* ── 2. Remember the last sign-in mode (email vs username) ── */
+    var origMode = window.setLoginMode;
+    window.setLoginMode = function (mode) {
+      origMode(mode);
+      try { localStorage.setItem('lbd_login_mode', mode); } catch (e) {}
+    };
+
+    /* ── 3. Two-step learner signup ── */
+    function setStep(n) {
+      state.step = n;
+      $('su-step-1').hidden = n !== 1;
+      $('su-step-2').hidden = n !== 2;
+      var d1 = $('su-dot-1'), d2 = $('su-dot-2');
+      d1.className = 'step-dot ' + (n === 1 ? 'active' : 'done');
+      d1.textContent = n === 1 ? '1' : '✓';
+      d2.className = 'step-dot ' + (n === 2 ? 'active' : '');
+      $('su-bar').style.width = n === 2 ? '100%' : '0';
+      $('su-step-label').textContent = n === 1 ? 'Step 1 of 2 · Your details' : 'Step 2 of 2 · Your assignment';
+    }
+    function showAlert(el, msg) { el.textContent = msg; el.style.display = 'block'; }
+    function val(id) { return ($(id).value || '').trim(); }
+
+    window.authNextStep = function () {
+      var err = $('signupError');
+      err.style.display = 'none';
+      var problem = null;
+      if (!val('reg-fname') || !val('reg-lname') || !val('reg-email') || !val('reg-username') || !$('reg-password').value) {
+        problem = 'Please fill in all the fields on this step.';
+      } else if (!EMAIL_RE.test(val('reg-email'))) {
+        problem = 'Please enter a valid email address.';
+      } else if (typeof validatePasswordClient_ === 'function') {
+        problem = validatePasswordClient_($('reg-password').value);
+      }
+      if (problem) { showAlert(err, problem); return; }
+      setStep(2);
+      var first = $('reg-tribe');
+      if (first && window.matchMedia && window.matchMedia('(pointer:fine)').matches) first.focus();
+    };
+    window.authPrevStep = function () { $('signupError').style.display = 'none'; setStep(1); };
+
+    // If the server rejects something that lives on step 1 (email/username taken…),
+    // jump back so the person can fix it instead of staring at step 2.
+    watch($('signupError'), function (el) {
+      if (el.style.display !== 'none' && state.step === 2 &&
+          /e-?mail|username|password|first name|last name/i.test(el.textContent)) setStep(1);
+    });
+
+    /* ── 4. Friendlier "pending approval" notice on sign-in ── */
+    watch($('loginError'), function (el) {
+      el.classList.toggle('auth-alert--pending', /pending approval/i.test(el.textContent));
+    });
+
+    function watch(el, fn) {
+      if (!el || !window.MutationObserver) return;
+      new MutationObserver(function () { fn(el); })
+        .observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+    }
+
+    /* ── 5. Password fields: show/hide, caps-lock warning, live rules ── */
+    var RULES = [
+      { label: '8+ characters', test: function (v) { return v.length >= 8; } },
+      { label: 'A letter',      test: function (v) { return /[A-Za-z]/.test(v); } },
+      { label: 'A number',      test: function (v) { return /[0-9]/.test(v); } }
+    ];
+
+    Array.prototype.forEach.call(document.querySelectorAll('.auth2 input[type=password]'), function (input) {
+      var wrap = document.createElement('div');
+      wrap.className = 'pw-wrap';
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+
+      var eye = document.createElement('button');
+      eye.type = 'button';
+      eye.className = 'pw-eye';
+      eye.textContent = 'Show';
+      eye.setAttribute('aria-label', 'Show password');
+      eye.addEventListener('click', function () {
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        eye.textContent = show ? 'Hide' : 'Show';
+        eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        input.focus();
+      });
+      wrap.appendChild(eye);
+
+      var caps = document.createElement('div');
+      caps.className = 'caps-warn';
+      caps.textContent = '⚠ Caps Lock is on';
+      caps.hidden = true;
+      wrap.parentNode.insertBefore(caps, wrap.nextSibling);
+      function capsCheck(e) { caps.hidden = !(e.getModifierState && e.getModifierState('CapsLock')); }
+      input.addEventListener('keydown', capsCheck);
+      input.addEventListener('keyup', capsCheck);
+      input.addEventListener('blur', function () { caps.hidden = true; });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.pw-rules'), function (box) {
+      var input = $(box.getAttribute('data-for'));
+      if (!input) return;
+      var chips = RULES.map(function (r) {
+        var s = document.createElement('span');
+        s.className = 'pw-rule';
+        s.textContent = r.label;
+        box.appendChild(s);
+        return s;
+      });
+      function paint() { chips.forEach(function (c, i) { c.classList.toggle('ok', RULES[i].test(input.value)); }); }
+      input.addEventListener('input', paint);
+      paint();
+    });
+
+    /* ── 6. Inline email check (on blur) ── */
+    Array.prototype.forEach.call(document.querySelectorAll('.auth2 input[type=email]'), function (input) {
+      var msg = document.createElement('div');
+      msg.className = 'field-err';
+      msg.textContent = 'Enter a valid email address.';
+      msg.hidden = true;
+      input.parentNode.appendChild(msg);
+      input.addEventListener('blur', function () {
+        var bad = input.value.trim() !== '' && !EMAIL_RE.test(input.value.trim());
+        input.classList.toggle('is-invalid', bad);
+        input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        msg.hidden = !bad;
+      });
+      input.addEventListener('input', function () {
+        input.classList.remove('is-invalid');
+        input.removeAttribute('aria-invalid');
+        msg.hidden = true;
+      });
+    });
+
+    /* ── 6b. Clear a stale error banner as soon as the person edits a field ── */
+    [['login-view', 'loginError'], ['signup-view', 'signupError'], ['facilitator-signup-view', 'facSignupError']].forEach(function (pair) {
+      var pane = $(pair[0]), banner = $(pair[1]);
+      if (!pane || !banner) return;
+      pane.addEventListener('input', function () { if (banner.style.display !== 'none') banner.style.display = 'none'; });
+    });
+
+    /* ── 7. Enter key on the non-sign-in views ──
+       (main.js already handles Enter on the sign-in view.) */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.target.tagName === 'BUTTON' || e.target.tagName === 'TEXTAREA') return;
+      var t = e.target;
+      if (t.closest && t.closest('#signup-view')) {
+        e.preventDefault();
+        if (state.step === 1) window.authNextStep(); else doSignup();
+      } else if (t.closest && t.closest('#facilitator-signup-view')) {
+        e.preventDefault();
+        doFacilitatorSignup();
+      }
+    });
+
+    /* ── 8. Initial state ── */
+    document.addEventListener('DOMContentLoaded', function () {
+      try { if (localStorage.getItem('lbd_login_mode') === 'username') window.setLoginMode('username'); } catch (e) {}
+      if (location.hash === '#signup') window.toggleAuthView('signup');
+    });
+  })();
+  </script>
+</body>
+</html>

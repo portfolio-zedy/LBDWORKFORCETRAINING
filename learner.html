@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portal | Living By Design Nation</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0B1221">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600;700&family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&family=Courier+Prime:wght@700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.4.14/purify.min.js"></script>
+</head>
+<body>
+<div class="page-loader" id="pageLoader">
+  <div class="page-loader-mark"></div>
+  <div class="page-loader-text">Loading your portal…</div>
+</div>
+<button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileSidebar()" aria-label="Toggle menu">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon"><img src="bck.png" alt="Living By Design Nation"></div>
+        <div>
+          <div class="brand-name">Living By Design Nation</div>
+          <div class="brand-sub">WORKFORCE ACADEMY</div>
+        </div>
+      </div>
+      <div class="user-info lx-user">
+        <div class="lx-avatar" id="sidebarAvatar" aria-hidden="true">·</div>
+        <div class="lx-user-text">
+          <div class="user-name" id="sidebarName">Loading…</div>
+          <div class="user-role">Leader</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lx-side-body">
+      <div class="lx-side-label">My Paths</div>
+      <div id="courseList">
+        <div class="skeleton" style="height:36px;margin-bottom:6px;"></div>
+        <div class="skeleton" style="height:36px;"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="btn-action btn-secondary lx-signout" onclick="logout()">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar topbar--compact">
+      <div>
+        <div class="topbar-title" id="topbarTitle">My Portal</div>
+        <div class="topbar-sub" id="topbarSub">Select a pathway to view your milestones</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="bell-btn" data-call="openNotifications" aria-label="Notifications">🔔<i class="bell-badge" id="bellBadge" style="display:none"></i></button>
+        <div id="progressSummary" class="lx-progress-pill" style="display:none">
+          <span>Passed</span>
+          <strong id="progressCount">0 / 0</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="lx-container" id="trackContainer">
+        <div class="lx-empty">
+          <div class="lx-empty-mark">✦</div>
+          <h3>Select a pathway</h3>
+          <p>Choose a path from the sidebar to view your milestones.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer"><span class="dot">•</span>LIVING BY DESIGN NATION<span class="dot">•</span>WORKFORCE TRAINING CENTER<span class="dot">•</span><span id="footerYear"></span></footer>
+  </main>
+
+</div>
+
+<!-- BOTTOM NAV (mobile) -->
+<nav class="bottom-nav">
+  <button data-call="navHome">🏠<span>Home</span></button>
+  <button data-call="openProject">📝<span>Project</span></button>
+  <button data-call="openNotifications">🔔<span>Alerts</span><i class="bell-badge bn-badge" id="bnBadge" style="display:none"></i></button>
+  <button data-call="openGraduationNav">🎓<span>Graduation</span></button>
+</nav>
+
+<script src="main.js?v=8"></script>
+</body>
+</html>
